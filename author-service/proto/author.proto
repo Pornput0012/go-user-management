@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package author.v1;
+
+option go_package = "author/proto";
+
+service ManageAuthor {
+    rpc AddAuthor(AddAuthorRequest) returns (AuthorResponse);
+    rpc UpdateAuthor (UpdateAuthorRequest) returns (AuthorResponse);
+    rpc GetAllAuthor(ListAuthorRequest) returns (ListAuthorResponse);
+    rpc GetAuthorById(AuthorIdRequest) returns (AuthorResponse);
+}
+
+message AuthorIdRequest{
+    int64 id = 1;
+}
+
+message ListAuthorRequest{}
+
+message ListAuthorResponse{
+    repeated AuthorResponse authors = 1;
+}
+
+message AddAuthorRequest {
+    string author_name = 1;
+}
+message AuthorResponse {
+    int64 id = 1;   
+    string author_name = 2;
+}
+message UpdateAuthorRequest {
+    
+    string author_name = 1;
+    int64 id = 2;
+}
+
